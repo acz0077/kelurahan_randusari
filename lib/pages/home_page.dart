@@ -1,5 +1,4 @@
-// lib/pages/home_page.dart
-// Halaman utama: menampilkan daftar penduduk dari database Supabase
+// ignore_for_file: use_build_context_synchronously, sort_child_properties_last
 
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -7,14 +6,17 @@ import '../utils/app_constants.dart';
 import '../widgets/card_penduduk.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({Key? key}) : super(key: key);
+  const HomePage({super.key});
 
   @override
   State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
-  final SupabaseClient supabase = SupabaseClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  final SupabaseClient supabase = SupabaseClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY,
+  );
   List<Map<String, dynamic>> dataPenduduk = [];
   bool isLoading = true;
 
@@ -33,9 +35,10 @@ class _HomePageState extends State<HomePage> {
       });
     } catch (e) {
       setState(() => isLoading = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Gagal mengambil data: $e')),
-      );
+
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Gagal mengambil data: $e')));
     }
   }
 
@@ -62,11 +65,7 @@ class _HomePageState extends State<HomePage> {
                     rtRw: item['rt_rw'],
                     status: item['status'],
                     onTap: () {
-                      Navigator.pushNamed(
-                        context,
-                        '/detail',
-                        arguments: item,
-                      );
+                      Navigator.pushNamed(context, '/detail', arguments: item);
                     },
                   );
                 },
